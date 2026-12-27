@@ -4,5 +4,17 @@
   "compatibility_date": "2026-05-01",
   "workers_dev": true,
   "preview_urls": false,
-  "limits": {"cpu_ms": 10}
+  "limits": {
+    "cpu_ms": 10
+  },
+  "routes": [
+    {
+      "pattern": "tmsae.kr/*",
+      "zone_name": "tmsae.kr"
+    },
+    {
+      "pattern": "www.tmsae.kr/*",
+      "zone_name": "tmsae.kr"
+    }
+  ]
 }
