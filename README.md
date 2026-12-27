@@ -10,3 +10,5 @@ npm run build && npm test
 ```
 
 The build embeds only the two public files. To publish another file, update the allowlist in `build.mjs`, its content type in `worker.mjs` and the tests.
+
+Pushes to `master` run the checks above in GitHub Actions and deploy to the production Cloudflare Worker only if they pass. Deployment credentials are stored in GitHub Actions secrets.
