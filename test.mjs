@@ -1,23 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import worker from "./worker.mjs";
 
-const get = (path, method = "GET") => worker.fetch(new Request("https://www.tmsae.kr" + path, {method}));
-for (const path of ["/", "/index.html", "/app-ads.txt"]) {
+const dir = "dist/public";
+const env = { ASSETS: { fetch(request) {
+  const file = dir + new URL(request.url).pathname;
+  if (!existsSync(file)) return new Response(null, { status: 404 });
+  return new Response(request.method === "HEAD" ? null : readFileSync(file));
+}}};
+const get = (path, method = "GET") => worker.fetch(new Request("https://www.tmsae.kr" + path, {method}), env);
+for (const path of ["/", "/index.html", "/ko.html", "/en.html", "/es.html", "/ja.html", "/zh-Hans.html", "/zh-Hant.html"]) {
   test(path, async () => {
-    const res = get(path + "?v=1");
+    const res = await get(path + "?v=1");
     assert.equal(res.status, 200);
-    assert.equal(await res.text(), readFileSync(path === "/" ? "index.html" : path.slice(1), "utf8"));
-    assert.match(res.headers.get("content-type"), path.endsWith("txt") ? /^text\/plain/ : /^text\/html/);
-    assert.equal(get(path, "HEAD").body, null);
+    const html = await res.text();
+    const source = readFileSync(path === "/" ? "index.html" : path.slice(1), "utf8");
+    assert.equal(html.replace(readFileSync("travelpayouts.html","utf8"), ""), source);
+    assert.equal((await get(path, "HEAD")).body, null);
+    assert.match(html, /property="og:image"/);
+    for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/www\.tmsae\.kr\/)?(assets\/[^"]+|site\.js|style\.css|[\w-]+\.html)"/g)) {
+      assert.ok(existsSync(dir + "/" + file), file);
+    }
   });
 }
-test("preserve advertising URL on apex redirect", () => {
-  const res = worker.fetch(new Request("https://tmsae.kr/app-ads.txt?q=1"));
+test("app-ads and apex redirects", async () => {
+  const res = await worker.fetch(new Request("https://tmsae.kr/app-ads.txt?q=1"), env);
   assert.equal(res.status, 307);
   assert.equal(res.headers.get("location"), "https://www.tmsae.kr/app-ads.txt?q=1");
+  assert.equal(await (await get("/app-ads.txt")).text(), readFileSync("app-ads.txt","utf8"));
 });
-test("internal files are not published", () => {
-  for (const path of ["/README.md", "/worker.mjs", "/.git/config", "/dist/files.json"]) assert.equal(get(path).status, 404);
+test("internal files are not published", async () => {
+  for (const path of ["/README.md", "/worker.mjs", "/.git/config", "/dist/files.json","/travelpayouts.html"]) {
+    assert.equal((await get(path)).status, 404);
+  }
 });
