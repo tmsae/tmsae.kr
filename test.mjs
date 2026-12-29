@@ -10,15 +10,20 @@ const env = { ASSETS: { fetch(request) {
   return new Response(request.method === "HEAD" ? null : readFileSync(file));
 }}};
 const get = (path, method = "GET") => worker.fetch(new Request("https://www.tmsae.kr" + path, {method}), env);
-for (const path of ["/", "/index.html", "/ko.html", "/en.html", "/es.html", "/ja.html", "/zh-Hans.html", "/zh-Hant.html"]) {
+for (const path of ["/", "/ko", "/en", "/es", "/ja", "/zh-Hans", "/zh-Hant"]) {
   test(path, async () => {
     const res = await get(path + "?v=1");
     assert.equal(res.status, 200);
     const html = await res.text();
-    const source = readFileSync(path === "/" ? "index.html" : path.slice(1), "utf8");
+    const source = readFileSync(path === "/" ? "index.html" : path.slice(1) + ".html", "utf8");
     assert.equal(html.replace(readFileSync("travelpayouts.html","utf8"), ""), source);
     assert.equal((await get(path, "HEAD")).body, null);
     assert.match(html, /property="og:image"/);
+    assert.doesNotMatch(html, /https:\/\/www\.tmsae\.kr\/[\w-]+\.html/);
+    const legacy = path === "/" ? "/index.html" : path + ".html";
+    const redirect = await get(legacy + "?tag=1");
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get("location"), "https://www.tmsae.kr" + path + "?tag=1");
     for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/www\.tmsae\.kr\/)?(assets\/[^"]+|site\.js|style\.css|[\w-]+\.html)"/g)) {
       assert.ok(existsSync(dir + "/" + file), file);
     }

@@ -24,7 +24,7 @@ const language=$('#language');
 language.onchange=()=>{
   try { localStorage.setItem('tmsae.language',language.value); } catch {}
   const section=all('main section[id]').filter(s=>s.getBoundingClientRect().top<=innerHeight*.35).pop();
-  const url=new URL(language.value+'.html',location.href);
+  const url=new URL(language.value+(location.protocol==='file:'?'.html':''),location.href);
   url.search=location.search;
   url.hash=section?.id||'';
   location.assign(url);
@@ -101,3 +101,66 @@ copyButton.onclick=async()=>{
     $('#copied').textContent=copyButton.dataset.fallback;
   }
 };
+
+// Google Analytics is limited to the live site and starts only after opt-in.
+if (location.hostname === 'www.tmsae.kr') {
+  const id = 'G-YEF2PDELDZ';
+  const key = 'tmsae.analytics';
+  const notice = $('#analytics-choice');
+  const settings = $('#privacy');
+  let choice, started = false;
+  try { choice = localStorage.getItem(key); } catch {}
+  const gtag = function(){ window.dataLayer.push(arguments); };
+  function start(){
+    if (started) return;
+    started = true;
+    window['ga-disable-'+id] = false;
+    window.dataLayer = window.dataLayer || [];
+    gtag('consent','default',{analytics_storage:'granted', ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js', new Date());
+    gtag('config', id, {
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+      site_language: document.documentElement.lang,
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_domain:location.hostname, cookie_expires:15552000
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.referrerPolicy = 'origin';
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(tag);
+  }
+  function track(event, params){
+    if (choice === 'yes' && started) gtag('event',event,{send_to:id,...params});
+  }
+  function openNotice(){
+    notice.hidden = false;
+    for(const b of notice.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.choice===choice);
+  }
+  function decide(value){
+    choice = value;
+    try { localStorage.setItem(key,choice); } catch {}
+    notice.hidden = true;
+    if (choice==='yes') start();
+    else if(started){
+      window['ga-disable-'+id] = true;
+      gtag('consent','update',{analytics_storage:'denied'});
+      for(const name of ['_ga','_ga_'+id.slice(2)]){
+        document.cookie = name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; Secure';
+      }
+      location.reload();
+    }
+  }
+  settings.hidden = false;
+  settings.onclick = openNotice;
+  notice.onclick = e=>{if(e.target.dataset.choice)decide(e.target.dataset.choice)};
+  if(choice==='yes')start();
+  else if(choice!=='no')openNotice();
+  window.addEventListener('storage', e=>{if(e.key===key&&e.newValue!==choice)location.reload()});
+  language.addEventListener('change',()=>track('language_change',{target_language:language.value}),true);
+  for(const app of all('.app'))app.addEventListener('click',()=>track('app_open',{product_id:app.querySelector('img').getAttribute('src').split('/').pop().split('.')[0]}));
+  for(const link of [apple,google,review])link.addEventListener('click',()=>{
+    track(link===review?'review_click':'store_click',{product_id:apple.pathname.split('/id').pop(),store:link.hostname==='play.google.com'?'google_play':'app_store'});
+  });
+}
