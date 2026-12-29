@@ -117,14 +117,15 @@ if (location.hostname === 'www.tmsae.kr') {
     window['ga-disable-'+id] = false;
     window.dataLayer = window.dataLayer || [];
     gtag('consent','default',{analytics_storage:'granted', ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js', new Date());
-    gtag('config', id, {
+    gtag('set', {
       page_location: location.origin + location.pathname,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
       site_language: document.documentElement.lang,
       allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_domain:location.hostname, cookie_expires:15552000
     });
+    gtag('js', new Date());
+    gtag('config', id);
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'origin';
@@ -147,7 +148,9 @@ if (location.hostname === 'www.tmsae.kr') {
       window['ga-disable-'+id] = true;
       gtag('consent','update',{analytics_storage:'denied'});
       for(const name of ['_ga','_ga_'+id.slice(2)]){
-        document.cookie = name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; Secure';
+        for(const domain of [location.hostname,'tmsae.kr']) {
+          document.cookie = name+'=; Max-Age=0; Path=/; Domain='+domain+'; Secure';
+        }
       }
       location.reload();
     }
