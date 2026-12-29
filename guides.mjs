@@ -1,0 +1,147 @@
+// Each entry contains a topic, a question, a direct answer and a worked example.
+export const guides = {
+  ko: {
+    menu:'사용 가이드', title:'재고 관리부터 견적서 작성까지 | 틈새 사용 가이드',
+    heading:'일하다 막힐 때', intro:'바코드가 없는 상품을 등록하는 법부터 휴대폰으로 견적서를 보내는 법까지, 궁금한 주제를 골라 보세요.',
+    items:[
+      ['재고 관리','바코드 없는 상품의 재고는 어떻게 관리하나요?',
+       'Stockly에서 상품 이름과 현재 수량을 직접 입력하세요. 바코드가 있는 상품은 휴대폰 카메라로 스캔하면 돼요. 두 방식으로 등록한 상품을 한 목록에서 관리할 수 있어요.',
+       '양파를 망 단위로 판다면 상품명을 ‘양파 1망’으로 정해 보세요. 12망 중 3망을 팔고 출고 수량에 3을 입력하면 재고는 9망으로 줄어요. 상품명에 단위를 적어 두면 다른 직원도 같은 기준으로 셀 수 있어요.'],
+      ['견적서 작성','휴대폰에서 견적서를 PDF로 만들어 보낼 수 있나요?',
+       '바로견적에서 견적에 넣을 품목을 선택하고 수량을 입력하세요. 공급가액과 부가세가 자동으로 계산돼요. 합계를 확인한 뒤 PDF로 저장해 고객에게 보내면 돼요.',
+       '같은 작업이라도 재료비와 설치비를 나눠 적으면 고객이 금액을 확인하기 쉬워요. 보내기 전에는 파일 이름에 고객명과 날짜를 넣어 두세요. 견적을 수정할 때도 어느 파일이 최신인지 금방 알 수 있어요.'],
+      ['자주 쓰는 답변','고객에게 같은 안내를 보낼 때마다 복사해야 하나요?',
+       '복붙키보드에 자주 쓰는 문장을 저장해 두면 채팅창에서 키보드를 바꿔 바로 입력할 수 있어요. 지난 대화를 찾아 문장을 복사할 필요가 없어요.',
+       '예약 안내라면 늘 같은 주소와 주차 안내만 한 문장으로 저장해 보세요. 매번 달라지는 예약 날짜와 시간은 따로 적으면 이전 고객의 예약 정보를 잘못 보낼 일도 줄어들어요.'],
+      ['지출 기록','카드나 계좌를 연결하지 않고도 이번 주 지출을 볼 수 있나요?',
+       '소비노트에 직접 입력한 금액을 기준으로 이번 주 지출을 확인할 수 있어요. 카드나 은행 계좌를 연결할 필요가 없어요.',
+       '점심값 9천 원은 현금으로, 커피값 4천 원은 카드로 냈어도 두 건을 각각 적으면 이번 주 지출에 1만 3천 원이 더해져요. 직접 적은 항목만 합계에 들어가니 결제할 때 바로 기록하는 게 좋아요.'],
+      ['마감일 관리','프로젝트 마감일과 매달 돌아오는 결제일을 한눈에 볼 수 있나요?',
+       '초간단 디데이에 마감일은 한 번만 등록하고, 결제일은 매달 반복되도록 설정하세요. 두 날짜까지 며칠 남았는지 한 화면에서 볼 수 있어요.',
+       '이번 달 20일에 끝나는 프로젝트와 매달 25일에 나가는 구독료가 있다면 구독료에만 반복을 설정하세요. 다음 달에 결제일을 다시 입력할 필요가 없어요.'],
+      ['영상 촬영 시각','이미 찍은 영상에 촬영 날짜와 시간을 표시할 수 있나요?',
+       'rn. 앱에서 영상에 기록된 촬영 시각을 불러오세요. 영상을 재생하면 화면 속 시계도 함께 움직여요. 촬영 정보가 없다면 시작 시각을 직접 입력할 수도 있어요.',
+       '오전 9시 10분부터 찍은 영상이라면 30초 뒤에는 9시 10분 30초가 표시돼요. 편집으로 앞부분을 잘라 냈다면 남은 영상의 첫 장면을 기준으로 시작 시각을 맞춰 주세요.']
+    ]
+  },
+  en: {
+    menu:'Guides', title:'How to track inventory, send quotes and more | tmsae guides',
+    heading:'Everyday work, step by step', intro:'Pick a task, from counting stock without barcodes to sending a PDF quote from your phone.',
+    items:[
+      ['Inventory','How do I track stock for items without barcodes?',
+       'Enter the product name and quantity in Stockly. For items with barcodes, scan the label with your phone. Both kinds of products appear in the same inventory.',
+       'If you sell onions by the bag, name the item “Onions, 1 bag.” Start with 12 bags and record 3 going out when you sell them. You’ll have 9 left. Keeping the unit in the name helps everyone count bags instead of individual onions.'],
+      ['Quotes','How do I send a PDF quote from my phone?',
+       'In BaroQuote, choose items from your price list and enter the quantities. Check the tax and total that BaroQuote calculates, then save the quote as a PDF and send it to your customer.',
+       'List materials and installation separately so the customer can see what each costs. Put the customer’s name and the date in the filename to make revisions easier to find.'],
+      ['Saved replies','Can I reuse a reply without copying it from an old chat?',
+       'Save the text in Paste Keyboard. When you’re in a conversation, switch to Paste Keyboard and tap the reply to insert it.',
+       'For appointment confirmations, save the address and parking directions together. Type the date and time separately so you won’t send someone else’s appointment details.'],
+      ['Expenses','Can I see what I spent this week without linking my bank account?',
+       'Yes. Expense Note adds up the purchases you enter by hand. You don’t need to connect a credit card or bank account.',
+       'Enter a $9 lunch paid in cash and a $4 coffee paid by card. Together they add $13 to your weekly total. Only the purchases you record count, so it helps to log each one at checkout.'],
+      ['Deadlines','How do I see a project deadline alongside a monthly bill?',
+       'In Super Simple D-Day, add the deadline as a one-time date and set the bill to repeat monthly. You can see the days left until both dates on the same screen.',
+       'If the project ends on the 20th and your subscription renews on the 25th of every month, set only the subscription to repeat. You won’t have to enter it again next month.'],
+      ['Video timestamps','How can I add a running timestamp to a video I already recorded?',
+       'Use rn. to add a clock that starts at the recording time stored in the video. If the file has no recording time, enter the start time yourself.',
+       'A clip that starts at 9:10 a.m. will show 9:10:30 after 30 seconds. If you trimmed the beginning, use the time of the first frame you kept.']
+    ]
+  },
+  es: {
+    menu:'Guías', title:'Cómo llevar el inventario y enviar presupuestos | Guías de tmsae',
+    heading:'Tareas del día a día', intro:'Elige qué quieres hacer, desde registrar productos sin código de barras hasta enviar un presupuesto en PDF desde el móvil.',
+    items:[
+      ['Inventario','¿Cómo llevo el inventario de productos sin código de barras?',
+       'En Stockly puedes escribir el nombre del producto y la cantidad que tienes. Si el producto lleva código de barras, escanéalo con el móvil. Todos los productos aparecen en la misma lista.',
+       'Si vendes cebollas por bolsas, llama al producto «Cebollas, 1 bolsa». Si empiezas con 12 bolsas y registras la salida de 3, te quedan 9. Así queda claro que cuentas bolsas y no cebollas sueltas.'],
+      ['Presupuestos','¿Cómo envío un presupuesto en PDF desde el móvil?',
+       'En BaroQuote, elige los conceptos de tu lista de precios e indica las cantidades. Revisa los impuestos y el total que calcula la aplicación. Guarda el presupuesto en PDF y envíaselo al cliente.',
+       'Separa los materiales de la instalación para que el cliente vea cuánto cuesta cada parte. Si incluyes el nombre del cliente y la fecha en el archivo, te resultará más fácil encontrar la última versión.'],
+      ['Respuestas','¿Puedo reutilizar una respuesta sin buscarla en otro chat?',
+       'Guarda el texto en Teclado de Pegar. Cuando estés en el chat, cambia a ese teclado y toca la respuesta para insertarla.',
+       'Para confirmar citas, guarda la dirección y las indicaciones para aparcar. Escribe la fecha y la hora por separado para evitar enviar los datos de otra cita.'],
+      ['Gastos','¿Puedo ver cuánto he gastado esta semana sin vincular mi cuenta bancaria?',
+       'Sí. Expense Note suma los gastos que introduces a mano. No hace falta vincular una tarjeta ni una cuenta bancaria.',
+       'Si anotas 9 € de una comida que pagaste en efectivo y 4 € de un café que pagaste con tarjeta, sumas 13 € al total semanal. Solo cuentan los gastos que anotas.'],
+      ['Fechas clave','¿Cómo veo a la vez una fecha de entrega y un pago mensual?',
+       'En Super Simple D-Day, añade la entrega como fecha única y configura el pago para que se repita cada mes. Verás en la misma pantalla cuántos días faltan para cada uno.',
+       'Si entregas el proyecto el día 20 y la suscripción se renueva cada día 25, activa la repetición solo para la suscripción. Así no tendrás que volver a anotarla el mes que viene.'],
+      ['Fecha en vídeos','¿Cómo añado la fecha y la hora a un vídeo que ya grabé?',
+       'Con rn. puedes añadir un reloj que avanza mientras se reproduce el vídeo. Si el archivo no conserva la hora de grabación, puedes indicar la hora de inicio a mano.',
+       'Si el vídeo empieza a las 9:10, al cabo de 30 segundos el reloj marcará las 9:10:30. Si recortaste el principio, usa la hora de la primera imagen que conservaste.']
+    ]
+  },
+  ja: {
+    menu:'使い方', title:'在庫管理から見積書の作成まで | tmsae 使い方ガイド',
+    heading:'仕事に役立つ使い方ガイド', intro:'バーコードのない商品の登録や、スマホでの見積書作成など、知りたいことを選んでください。',
+    items:[
+      ['在庫管理','バーコードがない商品の在庫はどう管理すればいいですか？',
+       'Stocklyで商品名と在庫数を直接入力します。バーコードがある商品はスマホのカメラで読み取れます。どちらの方法で登録しても、同じ一覧で管理できます。',
+       '玉ねぎを袋単位で売るなら、商品名を「玉ねぎ（1袋）」にしておくと、個数と袋数を区別できます。朝の在庫が12袋で、3袋売れたら出庫数に3と入力します。残りは9袋です。'],
+      ['見積書','スマホで見積書を作ってPDFで送るには？',
+       'BaroQuoteで単価表から品目を選び、数量を入力します。自動計算された税額と合計金額を確認し、見積書をPDFで保存して取引先に送ります。',
+       '材料費と取り付け費を別々の項目にすると、相手に内訳が伝わります。ファイル名に取引先名と日付を入れておけば、修正したときも最新版を探しやすくなります。'],
+      ['定型文','よく使う返信を、過去のやり取りから毎回コピーせずに済ませるには？',
+       'コピペキーボードに定型文を保存しておきます。チャット画面でキーボードを切り替え、使いたい文をタップすると入力できます。',
+       '予約の確認なら、お店の住所と駐車場の案内をまとめて保存しておくと便利です。予約日時だけはその都度入力すると、前のお客様の日時を誤って送るのを防げます。'],
+      ['支出の記録','銀行口座と連携せずに今週の支出を確認できますか？',
+       '支出ノートでは、手入力した支出の合計を週ごとに確認できます。銀行口座やクレジットカードとの連携は不要です。',
+       '現金で払った昼食代900円とカードで払ったコーヒー代400円を記録すると、今週の支出に合計1,300円が加わります。集計の対象は自分で記録した分だけです。'],
+      ['期限の管理','仕事の締め切りと毎月の支払日を一緒に確認するには？',
+       'Super Simple D-Dayで締め切りは一度だけ登録し、支払日は毎月の繰り返しに設定します。それぞれの日付まであと何日かを同じ画面で確認できます。',
+       '納期が今月20日で、定額サービスの支払日が毎月25日なら、繰り返しを設定するのは支払日だけです。翌月からは入力し直す必要がありません。'],
+      ['動画の日時','撮影済みの動画に日付と時刻を表示できますか？',
+       'rn.では動画に記録された撮影日時をもとに、再生に合わせて進む時計を追加できます。撮影日時が残っていない場合は、開始時刻を手入力できます。',
+       '午前9時10分に撮影を始めた動画なら、30秒後の表示は9時10分30秒です。冒頭をカットした場合は、残した最初の場面に合わせて開始時刻を設定してください。']
+    ]
+  },
+  'zh-Hans': {
+    menu:'使用指南', title:'如何管理库存、制作报价单 | tmsae 使用指南',
+    heading:'日常工作小技巧', intro:'没有条码怎么管理库存？怎么用手机发 PDF 报价单？选择你想了解的主题。',
+    items:[
+      ['库存管理','没有条码的商品怎么管理库存？',
+       '在 Stockly 里直接输入商品名称和库存数量就可以了。有条码的商品可以用手机扫码录入。两种方式录入的商品都能在同一份库存清单里查看。',
+       '比如洋葱按袋卖，商品名就写成“洋葱（1 袋）”，这样就不会把袋数和个数弄混。早上有 12 袋，卖掉 3 袋后，出库数量填 3，库存就剩 9 袋。'],
+      ['报价单','怎么用手机制作报价单并以 PDF 格式发给客户？',
+       '在 BaroQuote 的价目表里选择报价项目，填好数量。核对自动算出的税额和总价，把报价单保存为 PDF，就可以发给客户了。',
+       '把材料费和安装费分开列，客户更容易看懂每笔费用。文件名里加上客户名称和日期，改过报价后也方便找到最新版。'],
+      ['常用回复','每次回复客户都要翻聊天记录找之前发过的话吗？',
+       '把常用回复存到 Paste Keyboard 里。聊天时切换到这个键盘，点一下想发的那句话就能输入。',
+       '比如确认预约时，可以把门店地址和停车路线存成一条常用回复。预约日期和时间每次单独写，避免把上一个客户的预约时间发出去。'],
+      ['支出记录','不绑定银行卡，能查看这周花了多少钱吗？',
+       '可以。支出笔记会把你手动记下的开销按周汇总，不需要绑定银行卡或银行账户。',
+       '午饭付了 30 元现金，买咖啡刷卡花了 15 元。分别记下这两笔，本周支出就增加了 45 元。只有记下来的开销才会计入总额。'],
+      ['日期提醒','怎么同时查看项目截止日和每月扣款日？',
+       '在 Super Simple D-Day 里，把项目截止日设为一次性事项，扣款日设为每月重复。在同一个页面就能看到距离这两个日期各有几天。',
+       '如果项目本月 20 日交付，订阅费每月 25 日扣款，只要给扣款日设置重复就行了。下个月不用再手动添加。'],
+      ['视频时间','已经拍好的视频还能加上拍摄日期和时间吗？',
+       '可以。rn. 能读取视频里的拍摄时间，加上一个随播放进度走动的时钟。如果文件里没有拍摄时间，也可以手动输入开始时间。',
+       '如果从上午 9 点 10 分开始拍摄，播放 30 秒后就会显示 9 点 10 分 30 秒。如果剪掉了开头，请用保留下来的第一帧画面对应的时间作为开始时间。']
+    ]
+  },
+  'zh-Hant': {
+    menu:'使用指南', title:'如何管理庫存、製作報價單 | tmsae 使用指南',
+    heading:'日常工作小技巧', intro:'商品沒有條碼怎麼管理庫存？如何用手機寄出 PDF 報價單？選擇你想了解的主題。',
+    items:[
+      ['庫存管理','沒有條碼的商品，該怎麼管理庫存？',
+       '在 Stockly 直接輸入商品名稱和庫存數量即可。有條碼的商品可以用手機掃描條碼來新增。兩種方式新增的商品都會出現在同一份庫存清單裡。',
+       '如果洋蔥是整袋賣的，品名就寫「洋蔥（1 袋）」，才不會把袋數跟顆數搞混。早上有 12 袋，賣出 3 袋後，出貨數量填 3，庫存就剩 9 袋。'],
+      ['報價單','如何用手機製作報價單，再以 PDF 格式寄給客戶？',
+       '在 BaroQuote 的價目表中選好報價項目，填入數量。確認自動算出的稅額和總金額後，將報價單存成 PDF，就能寄給客戶。',
+       '把材料費和安裝費分開列，客戶一看就知道各項費用是多少。檔名加上客戶名稱和日期，之後修改報價時也方便找到最新版本。'],
+      ['常用回覆','每次回覆客戶，都要從聊天紀錄複製之前傳過的訊息嗎？',
+       '把常用的回覆存進複製貼上鍵盤。聊天時切換到這個鍵盤，點一下要用的句子就能輸入。',
+       '例如確認預約時，可以把店家地址和停車資訊存成一則常用回覆。預約日期和時間則每次另外輸入，避免誤傳上一位客戶的預約時間。'],
+      ['支出紀錄','不綁定銀行帳戶也能查看這週花了多少錢嗎？',
+       '可以。支出筆記會加總你手動記下的每筆開銷，算出本週支出，不需要綁定銀行帳戶或信用卡。',
+       '午餐付了 100 元現金，買咖啡刷卡花了 60 元。分別記下這兩筆，本週支出就會增加 160 元。只有記下來的開銷才會計入總額。'],
+      ['日期管理','如何同時查看專案截止日和每月扣款日？',
+       '在超簡單倒數日裡，專案截止日只要新增一次，扣款日則設為每月重複。兩個日期各剩幾天，在同一個畫面就能看到。',
+       '如果專案要在這個月 20 日交件，訂閱費每月 25 日扣款，只要將扣款日設為重複，下個月就不用再輸入。'],
+      ['影片時間','已經拍好的影片可以加上拍攝日期和時間嗎？',
+       '可以。rn. 會讀取影片的拍攝時間，加上隨著影片播放而走動的時鐘。如果檔案裡沒有拍攝時間，也可以手動輸入開始時間。',
+       '從上午 9 點 10 分開始拍攝的影片，播放 30 秒後就會顯示 9 點 10 分 30 秒。如果剪掉了片頭，請以保留下來的第一個畫面為準，調整開始時間。']
+    ]
+  }
+};

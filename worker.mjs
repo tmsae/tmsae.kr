@@ -4,7 +4,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const slug = path.slice(1).replace(/(?:\.html|\/)$/i, "");
-    const page = pages.find(name => name.toLowerCase() === slug.toLowerCase());
+    const page = pages.flatMap(l=>[l,l+"/guide"]).find(name => name.toLowerCase() === slug.toLowerCase());
     if (page) url.pathname = "/" + page;
     if (path === "/index.html") url.pathname = "/";
     if (url.hostname === "tmsae.kr" || url.protocol === "http:" || url.pathname !== path) {

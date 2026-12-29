@@ -40,3 +40,21 @@ test("internal files are not published", async () => {
     assert.equal((await get(path)).status, 404);
   }
 });
+
+test('guide content, language alternates, clean routes and discovery',async()=>{
+  const map=await (await get('/sitemap.xml')).text();
+  assert.match(await (await get('/robots.txt')).text(),/Sitemap: https:\/\/www.tmsae.kr\/sitemap.xml/);
+  for(const lang of ['en','es','ko','ja','zh-Hans','zh-Hant']){
+    const path='/'+lang+'/guide';
+    const home=await (await get('/'+lang)).text();
+    assert.ok(home.includes('href="'+lang+'/guide"'));
+    assert.ok(map.includes('<loc>https://www.tmsae.kr'+path+'</loc>'));
+    assert.equal((await get(path+'.html')).headers.get('location'),'https://www.tmsae.kr'+path);
+    const html=await (await get(path)).text();
+    assert.ok(html.includes('href="https://www.tmsae.kr'+path+'" rel="canonical"'));
+    assert.equal(html.match(/<h2>/g).length,6);
+    assert.equal(html.match(/\/guide" hreflang/g).length,7);
+    assert.equal(html.match(/class="downloads"/g).length,6);
+    assert.ok(html.includes('id="contact"'));
+  }
+});
