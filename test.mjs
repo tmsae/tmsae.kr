@@ -58,3 +58,12 @@ test('guide content, language alternates, clean routes and discovery',async()=>{
     assert.ok(html.includes('id="contact"'));
   }
 });
+
+test('keyboard questions have stable direct links across locales', async()=>{
+  for(const locale of ['ko','en','ja','zh-Hans','zh-Hant','es']){
+    const html=await (await get('/'+locale+'/guide')).text();
+    for(const id of ['copy-paste-keyboard','keyboard-iphone','keyboard-download']){
+      assert.ok(html.includes('id="'+id+'"><h3><a href="#'+id+'">'));
+    }
+  }
+});

@@ -1,3 +1,4 @@
+import {keyboardHelp} from './keyboard-help.mjs';
 import {guides} from './guides.mjs';
 
 export const languages = Object.keys(guides);
@@ -35,6 +36,7 @@ export function guidePage(locale,home) {
 <b>${topic}</b>
 <h2><a href="#${slug}">${q}</a></h2>
 <p>${a}</p><p>${example}</p>
+${slug==="replies"?keyboardHelp(locale,escape):""}
 <div class="downloads" data-product="${icon.split('/').pop().split('.')[0]}">
 <img src="../${icon}" alt="" width="36" height="36"><strong>${name}</strong>
 <a href="${store}" aria-label="${name} · App Store">App Store ↗</a>
